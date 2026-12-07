@@ -1,16 +1,81 @@
+import { useState, useMemo } from "react";
 import ComicsTable from "../components/ComicsTable";
-import { mockComics } from "../types";
-// ^^WILL BE MODIFIED TO:
-// import { useAppContext } from "../context/AppContext"
-// or something like that
+import { mockComics, COMIC_CATEGORIES, COMIC_CONDITIONS } from "../types";
+import type { ComicCategory, ComicCondition } from "../types";
+import { Input, NativeSelect, Button } from "@chakra-ui/react";
 
-// const { comics } = useAppContext();
+// import { useAppContext } from "../context/AppContext"
 
 const Catalogue = () => {
+  const comics = mockComics; // will be changed to const { comics } = useAppContext();
+
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState<ComicCategory | "">("");
+  const [condition, setCondition] = useState<ComicCondition | "">("");
+
+  const clearFilters = () => {
+    setSearch("");
+    setCategory("");
+    setCondition("");
+  };
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return comics.filter(
+      (c) =>
+        (q === "" ||
+          c.title.toLowerCase().includes(q) ||
+          c.author.toLowerCase().includes(q)) &&
+        (category === "" || c.category === category) &&
+        (condition === "" || c.condition === condition),
+    );
+  }, [comics, search, category, condition]);
+
   return (
     <>
       <h1>Catalogue</h1>
-      <ComicsTable comics={mockComics} />
+
+      <Input
+        placeholder="Search title / author"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <NativeSelect.Root>
+        <NativeSelect.Field
+          value={category}
+          onChange={(e) => setCategory(e.target.value as ComicCategory | "")}
+        >
+          <option value="">All categories</option>
+          {COMIC_CATEGORIES.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </NativeSelect.Field>
+        <NativeSelect.Indicator />
+      </NativeSelect.Root>
+
+      <NativeSelect.Root>
+        <NativeSelect.Field
+          value={condition}
+          onChange={(e) => setCondition(e.target.value as ComicCondition | "")}
+        >
+          <option value="">All conditions</option>
+          {COMIC_CONDITIONS.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </NativeSelect.Field>
+        <NativeSelect.Indicator />
+      </NativeSelect.Root>
+
+      <Button variant="outline" onClick={clearFilters}>
+        Clear all filters
+      </Button>
+
+      <ComicsTable comics={filtered} />
     </>
   );
 };
