@@ -1,24 +1,30 @@
 // Types
-export type ComicCondition =
-  | "As New"
-  | "Fine"
-  | "Near Fine"
-  | "Very Good"
-  | "Good"
-  | "Fair"
-  | "Poor";
+export const COMIC_CONDITIONS = [
+  "As New",
+  "Fine",
+  "Near Fine",
+  "Very Good",
+  "Good",
+  "Fair",
+  "Poor",
+] as const;
 
-export type ComicCategory =
-  | "Superhero"
-  | "Manga"
-  | "Graphic Novel"
-  | "Fantasy"
-  | "Sci-Fi"
-  | "Horror"
-  | "Humor"
-  | "Adventure"
-  | "Biography"
-  | "Western";
+export type ComicCondition = (typeof COMIC_CONDITIONS)[number];
+
+export const COMIC_CATEGORIES = [
+  "Superhero",
+  "Manga",
+  "Graphic Novel",
+  "Fantasy",
+  "Sci-Fi",
+  "Horror",
+  "Humor",
+  "Adventure",
+  "Biography",
+  "Western",
+] as const;
+
+export type ComicCategory = (typeof COMIC_CATEGORIES)[number];
 
 export type MembershipStatus = "Active" | "Expired" | "None";
 
