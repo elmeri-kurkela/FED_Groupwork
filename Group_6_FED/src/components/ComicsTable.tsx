@@ -1,80 +1,39 @@
-import { Table } from "@chakra-ui/react";
+import { Table, Text } from "@chakra-ui/react";
+import type { ComicBook } from "../types";
 
-export default function ComicsTable() {
+interface ComicsTableProps {
+  comics: ComicBook[];
+}
+
+export default function ComicsTable({ comics }: ComicsTableProps) {
+  if (comics.length === 0) {
+    return <Text>There are no comics that match your filters.</Text>;
+  }
+
   return (
     <Table.Root size="sm">
       <Table.Header>
         <Table.Row>
           <Table.ColumnHeader>Title</Table.ColumnHeader>
           <Table.ColumnHeader>Author</Table.ColumnHeader>
+          <Table.ColumnHeader>Category</Table.ColumnHeader>
           <Table.ColumnHeader>Condition</Table.ColumnHeader>
           <Table.ColumnHeader textAlign="end">Price</Table.ColumnHeader>
+          <Table.ColumnHeader textAlign="end">Stock</Table.ColumnHeader>
         </Table.Row>
       </Table.Header>
       <Table.Body>
-        {items.map((item) => (
-          <Table.Row key={item.id}>
-            <Table.Cell>{item.title}</Table.Cell>
-            <Table.Cell>{item.author}</Table.Cell>
-            <Table.Cell>{item.condition}</Table.Cell>
-            <Table.Cell textAlign="end">${item.price.toFixed(2)}</Table.Cell>
+        {comics.map((c) => (
+          <Table.Row key={c.id}>
+            <Table.Cell>{c.title}</Table.Cell>
+            <Table.Cell>{c.author}</Table.Cell>
+            <Table.Cell>{c.category}</Table.Cell>
+            <Table.Cell>{c.condition}</Table.Cell>
+            <Table.Cell textAlign="end">€{c.price.toFixed(2)}</Table.Cell>
+            <Table.Cell textAlign="end">€{c.stock}</Table.Cell>
           </Table.Row>
         ))}
       </Table.Body>
     </Table.Root>
   );
 }
-
-const items = [
-  // Sample data for now
-  {
-    id: 1,
-    title: "Watchmen #1",
-    author: "Alan Moore",
-    publisher: "DC Comics",
-    year: 1986,
-    condition: "Near Mint",
-    price: 120.0,
-    category: "Superhero",
-  },
-  {
-    id: 2,
-    title: "Maus",
-    author: "Art Spiegelman",
-    publisher: "Pantheon",
-    year: 1991,
-    condition: "Fine",
-    price: 45.5,
-    category: "Graphic Novel",
-  },
-  {
-    id: 3,
-    title: "The Dark Knight Returns #1",
-    author: "Frank Miller",
-    publisher: "DC Comics",
-    year: 1986,
-    condition: "Good",
-    price: 80.0,
-    category: "Superhero",
-  },
-  {
-    id: 4,
-    title: "Saga #1",
-    author: "Brian K. Vaughan",
-    publisher: "Image Comics",
-    year: 2012,
-    condition: "Mint",
-    price: 60.0,
-    category: "Sci-Fi",
-  },
-  {
-    id: 5,
-    title: "Sandman #1",
-    author: "Neil Gaiman",
-    publisher: "Vertigo",
-    year: 1989,
-    condition: "Poor",
-    price: 25.0,
-    category: "Fantasy",
-  },
-];
