@@ -30,7 +30,7 @@ export default function ComicsTable({ comics }: ComicsTableProps) {
             <Table.Cell>{c.category}</Table.Cell>
             <Table.Cell>{c.condition}</Table.Cell>
             <Table.Cell textAlign="end">€{c.price.toFixed(2)}</Table.Cell>
-            <Table.Cell textAlign="end">€{c.stock}</Table.Cell>
+            <Table.Cell textAlign="end">{c.stock}</Table.Cell>
           </Table.Row>
         ))}
       </Table.Body>
