@@ -1,0 +1,36 @@
+.header {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.nav {
+  width: min(1120px, 100%);
+  min-height: 68px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav a {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.nav a:hover,
+.nav a:focus-visible { color: var(--accent); }
+
+@media (max-width: 720px) {
+  .nav {
+    min-height: 60px;
+    padding: 0 20px;
+    gap: 20px;
+    overflow-x: auto;
+  }
+
+  .nav a { white-space: nowrap; }
+}
