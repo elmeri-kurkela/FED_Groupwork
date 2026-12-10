@@ -1,7 +1,24 @@
 .card {
-  padding: 1.25rem;
+  min-height: 180px;
+  padding: 1.5rem;
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   background: var(--bg);
   text-align: left;
+  box-shadow: var(--shadow);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #d7d4f4;
+  box-shadow: 0 16px 36px rgba(34, 32, 63, 0.1);
+}
+
+.card h2 {
+  margin: 0;
+  color: var(--text-h);
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
 }
