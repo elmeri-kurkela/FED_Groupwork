@@ -1,5 +1,6 @@
-import { CloseButton, Dialog, Portal, Text } from "@chakra-ui/react";
+import { CloseButton, Dialog, Portal } from "@chakra-ui/react";
 import type { ComicBook } from "../../types";
+import styles from "./ComicDetailsDialog.module.css";
 
 interface ComicDetailsDialogProps {
   comic: ComicBook | null;
@@ -22,19 +23,30 @@ export default function ComicDetailsDialog({
       <Portal>
         <Dialog.Backdrop />
         <Dialog.Positioner>
-          <Dialog.Content>
+          <Dialog.Content className={styles.content}>
             <Dialog.Header>
-              <Dialog.Title>{comic?.title}</Dialog.Title>
+              <Dialog.Title className={styles.title}>
+                {comic?.title}
+              </Dialog.Title>
             </Dialog.Header>
             <Dialog.Body>
               {comic && (
-                <>
-                  <Text>Publisher: {comic.publisher}</Text>
-                  <Text>Publication year: {comic.publicationYear}</Text>
-                  <Text>Condition: {comic.condition}</Text>
-                  <Text>Price: €{comic.price.toFixed(2)}</Text>
-                  <Text>Category: {comic.category}</Text>
-                </>
+                <dl className={styles.details}>
+                  <dt className={styles.label}>Publisher</dt>
+                  <dd className={styles.value}>{comic.publisher}</dd>
+
+                  <dt className={styles.label}>Publication year</dt>
+                  <dd className={styles.value}>{comic.publicationYear}</dd>
+
+                  <dt className={styles.label}>Condition</dt>
+                  <dd className={styles.value}>{comic.condition}</dd>
+
+                  <dt className={styles.label}>Price</dt>
+                  <dd className={styles.value}>€{comic.price.toFixed(2)}</dd>
+
+                  <dt className={styles.label}>Category</dt>
+                  <dd className={styles.value}>{comic.category}</dd>
+                </dl>
               )}
             </Dialog.Body>
             <Dialog.CloseTrigger asChild>
