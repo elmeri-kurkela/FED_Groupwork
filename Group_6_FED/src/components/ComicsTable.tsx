@@ -1,5 +1,6 @@
 import { Table, Text } from "@chakra-ui/react";
 import type { ComicBook } from "../types";
+import styles from "./ComicsTable.module.css";
 
 interface ComicsTableProps {
   comics: ComicBook[];
@@ -12,29 +13,55 @@ export default function ComicsTable({ comics, onSelect }: ComicsTableProps) {
   }
 
   return (
-    <Table.Root size="sm">
-      <Table.Header>
-        <Table.Row>
-          <Table.ColumnHeader>Title</Table.ColumnHeader>
-          <Table.ColumnHeader>Author</Table.ColumnHeader>
-          <Table.ColumnHeader>Category</Table.ColumnHeader>
-          <Table.ColumnHeader>Condition</Table.ColumnHeader>
-          <Table.ColumnHeader textAlign="end">Price</Table.ColumnHeader>
-          <Table.ColumnHeader textAlign="end">Stock</Table.ColumnHeader>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        {comics.map((c) => (
-          <Table.Row key={c.id} onClick={() => onSelect(c)} cursor="pointer">
-            <Table.Cell>{c.title}</Table.Cell>
-            <Table.Cell>{c.author}</Table.Cell>
-            <Table.Cell>{c.category}</Table.Cell>
-            <Table.Cell>{c.condition}</Table.Cell>
-            <Table.Cell textAlign="end">€{c.price.toFixed(2)}</Table.Cell>
-            <Table.Cell textAlign="end">{c.stock}</Table.Cell>
+    <div className={styles.wrapper}>
+      <Table.Root size="sm" className={styles.table}>
+        <Table.Header>
+          <Table.Row>
+            <Table.ColumnHeader className={styles.headerCell}>
+              Title
+            </Table.ColumnHeader>
+            <Table.ColumnHeader className={styles.headerCell}>
+              Author
+            </Table.ColumnHeader>
+            <Table.ColumnHeader className={styles.headerCell}>
+              Category
+            </Table.ColumnHeader>
+            <Table.ColumnHeader className={styles.headerCell}>
+              Condition
+            </Table.ColumnHeader>
+            <Table.ColumnHeader
+              className={`${styles.headerCell} ${styles.numeric}`}
+            >
+              Price
+            </Table.ColumnHeader>
+            <Table.ColumnHeader
+              className={`${styles.headerCell} ${styles.numeric}`}
+            >
+              Stock
+            </Table.ColumnHeader>
           </Table.Row>
-        ))}
-      </Table.Body>
-    </Table.Root>
+        </Table.Header>
+        <Table.Body>
+          {comics.map((c) => (
+            <Table.Row
+              key={c.id}
+              className={styles.row}
+              onClick={() => onSelect(c)}
+            >
+              <Table.Cell className={styles.cell}>{c.title}</Table.Cell>
+              <Table.Cell className={styles.cell}>{c.author}</Table.Cell>
+              <Table.Cell className={styles.cell}>{c.category}</Table.Cell>
+              <Table.Cell className={styles.cell}>{c.condition}</Table.Cell>
+              <Table.Cell className={`${styles.cell} ${styles.numeric}`}>
+                €{c.price.toFixed(2)}
+              </Table.Cell>
+              <Table.Cell className={`${styles.cell} ${styles.numeric}`}>
+                {c.stock}
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table.Root>
+    </div>
   );
 }
