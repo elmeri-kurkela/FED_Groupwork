@@ -4,12 +4,16 @@ This document tracks how Artificial Intelligence tools were used during the plan
 
 ## Tools Used
 * **Gemini / ChatGPT:** Used for project task breakdown, boilerplate brainstorming, TypeScript interface drafting, and debugging assistance.
+* **Antigravity (with Gemini):** Used for implementing the Customer Management feature, checking test setup, verifying builds/linting, and updating project documentation.
 
 ## Usage Log
 | Date | Area / Feature | How AI Was Used | Verification & Adaptation |
 | :--- | :--- | :--- | :--- |
 | 2026-12-03 | Project Planning & Setup | Generated initial 4-person task division and repository documentation templates. | Reviewed against course rubric requirements and adapted to team workflow. |
+| 2026-12-12 | Customer Management Feature | Built `src/features/customers/CustomerListPage.tsx` with Chakra UI v3, shared `Customer`/`Order` types, search & membership filters, details/order history dialog, validated Add/Edit/Delete dialogs, and `/customers` routing in `src/App.tsx`. | Verified TypeScript compilation (`tsc -b`), production build (`npm run build`), ESLint (`npm run lint`), and reviewed by the group. |
+| 2026-12-12 | Testing Check | Checked `package.json` for Vitest / React Testing Library to prepare component tests for `CustomerListPage`. | Confirmed no test runner is installed yet (no extra packages added); reviewed and tested via build and lint checks by the group. |
+| 2026-12-12 | Documentation | Updated `README.md` and `AI_USAGE.MD` with application overview, feature list, run instructions, and AI usage history. | Reviewed and verified against the current repository structure by the group. |
 
 ## Guidelines Followed
-* All AI-generated code snippets are reviewed, tested, and adapted by team members before merging.
-* Core application logic and Chakra UI components are written and verified by the team.
+* All AI-generated code, tests, and documentation are reviewed, verified, and tested by our group before merging.
+* Core application logic and Chakra UI components are reviewed and maintained by the team.
