@@ -32,6 +32,9 @@ export default function ComicDetailsDialog({
             <Dialog.Body>
               {comic && (
                 <dl className={styles.details}>
+                  <dt className={styles.label}>Author</dt>
+                  <dd className={styles.value}>{comic.author}</dd>
+
                   <dt className={styles.label}>Publisher</dt>
                   <dd className={styles.value}>{comic.publisher}</dd>
 
@@ -46,6 +49,9 @@ export default function ComicDetailsDialog({
 
                   <dt className={styles.label}>Category</dt>
                   <dd className={styles.value}>{comic.category}</dd>
+
+                  <dt className={styles.label}>Stock</dt>
+                  <dd className={styles.value}>{comic.stock}</dd>
                 </dl>
               )}
             </Dialog.Body>

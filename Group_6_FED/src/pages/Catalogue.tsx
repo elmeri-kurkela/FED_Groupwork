@@ -40,6 +40,7 @@ const Catalogue = () => {
     <div className={styles.catalogue}>
       <header className={styles.header}>
         <h1 className={styles.title}>Catalogue</h1>
+        <Button onClick={() => {}}>Add Comic</Button>
       </header>
 
       <div className={styles.filters}>
