@@ -6,6 +6,7 @@ import { Input, NativeSelect, Button } from "@chakra-ui/react";
 import styles from "./Catalogue.module.css";
 
 import ComicDetailsDialog from "../components/catalogue/ComicDetailsDialog";
+import ComicFormDialog from "../components/catalogue/ComicFormDialog";
 
 // import { useAppContext } from "../context/AppContext"
 
@@ -17,6 +18,8 @@ const Catalogue = () => {
   const [condition, setCondition] = useState<ComicCondition | "">("");
 
   const [selectedComic, setSelectedComic] = useState<ComicBook | null>(null);
+
+  const [formOpen, setFormOpen] = useState(false);
 
   const clearFilters = () => {
     setSearch("");
@@ -40,7 +43,7 @@ const Catalogue = () => {
     <div className={styles.catalogue}>
       <header className={styles.header}>
         <h1 className={styles.title}>Catalogue</h1>
-        <Button onClick={() => {}}>Add Comic</Button>
+        <Button onClick={() => setFormOpen(true)}>Add comic</Button>
       </header>
 
       <div className={styles.filters}>
@@ -93,6 +96,14 @@ const Catalogue = () => {
         comic={selectedComic}
         open={selectedComic !== null}
         onClose={() => setSelectedComic(null)}
+      />
+
+      <ComicFormDialog
+        comic={null}
+        open={formOpen}
+        onClose={() => setFormOpen(false)}
+        // TEMP:
+        onSave={(comic) => console.log("Saved", comic)} // Will be saved with context!!
       />
     </div>
   );
