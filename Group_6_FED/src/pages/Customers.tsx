@@ -1,9 +1,7 @@
+import { CustomerListPage } from "../features/customers/CustomerListPage"
+
 const Customers = () => {
-  return (
-    <>
-      <h1>Customers</h1>
-    </>
-  )
+  return <CustomerListPage />
 }
 
 export default Customers
