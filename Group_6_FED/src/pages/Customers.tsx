@@ -1,7 +1,181 @@
-import { CustomerListPage } from "../features/customers/CustomerListPage"
+import { useMemo, useState } from "react";
+import { Button } from "@chakra-ui/react";
+import { LuPlus } from "react-icons/lu";
+import CustomerDetailsDialog from "../components/customers/CustomerDetailsDialog";
+import CustomerFormDialog, {
+  type CustomerDialogMode,
+  type CustomerFormValues,
+} from "../components/customers/CustomerFormDialog";
+import CustomerSearchFilter from "../components/customers/CustomerSearchFilter";
+import CustomersTable from "../components/customers/CustomersTable";
+import {
+  mockCustomers,
+  mockOrders,
+  type Customer,
+  type MembershipStatus,
+  type Order,
+} from "../types";
+import styles from "./Customers.module.css";
 
-const Customers = () => {
-  return <CustomerListPage />
+interface DialogState {
+  open: boolean;
+  mode: CustomerDialogMode;
+  customer: Customer | null;
 }
 
-export default Customers
+const CLOSED_DIALOG_STATE: DialogState = {
+  open: false,
+  mode: "add",
+  customer: null,
+};
+
+const Customers = () => {
+  const [customers, setCustomers] = useState<Customer[]>(mockCustomers);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<MembershipStatus | "">("");
+
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(
+    null,
+  );
+  const [dialogState, setDialogState] =
+    useState<DialogState>(CLOSED_DIALOG_STATE);
+
+  const filteredCustomers = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return customers.filter((customer) => {
+      const matchesSearch =
+        query === "" ||
+        customer.name.toLowerCase().includes(query) ||
+        customer.email.toLowerCase().includes(query);
+      const matchesStatus =
+        statusFilter === "" || customer.membershipStatus === statusFilter;
+      return matchesSearch && matchesStatus;
+    });
+  }, [customers, search, statusFilter]);
+
+  const selectedCustomerOrders = useMemo<Order[]>(() => {
+    if (!selectedCustomer) return [];
+    return mockOrders.filter(
+      (order) => order.customerId === selectedCustomer.id,
+    );
+  }, [selectedCustomer]);
+
+  const clearFilters = () => {
+    setSearch("");
+    setStatusFilter("");
+  };
+
+  const openAddDialog = () => {
+    setDialogState({ open: true, mode: "add", customer: null });
+  };
+
+  const openEditDialog = (customer: Customer) => {
+    setDialogState({ open: true, mode: "edit", customer });
+  };
+
+  const openDeleteDialog = (customer: Customer) => {
+    setDialogState({ open: true, mode: "delete", customer });
+  };
+
+  const closeFormDialog = () => {
+    setDialogState(CLOSED_DIALOG_STATE);
+  };
+
+  const handleSaveCustomer = (values: CustomerFormValues) => {
+    if (dialogState.mode === "edit" && dialogState.customer) {
+      const updatedCustomer: Customer = {
+        ...dialogState.customer,
+        ...values,
+      };
+      setCustomers((prev) =>
+        prev.map((c) =>
+          c.id === dialogState.customer?.id ? updatedCustomer : c,
+        ),
+      );
+      if (selectedCustomer?.id === dialogState.customer.id) {
+        setSelectedCustomer(updatedCustomer);
+      }
+    } else {
+      const newCustomer: Customer = {
+        id: `cu-${Date.now()}`,
+        ...values,
+        joinedDate: new Date().toISOString().slice(0, 10),
+      };
+      setCustomers((prev) => [newCustomer, ...prev]);
+    }
+
+    closeFormDialog();
+  };
+
+  const handleConfirmDelete = (customer: Customer) => {
+    setCustomers((prev) => prev.filter((c) => c.id !== customer.id));
+    if (selectedCustomer?.id === customer.id) {
+      setSelectedCustomer(null);
+    }
+    closeFormDialog();
+  };
+
+  const hasActiveFilters = search !== "" || statusFilter !== "";
+
+  return (
+    <div className={styles.customers}>
+      <header className={styles.header}>
+        <div>
+          <p className={styles.eyebrow}>Directory</p>
+          <h1 className={styles.title}>Customers</h1>
+          <p className={styles.description}>
+            Manage comic store members, contact details, and order history.
+          </p>
+        </div>
+
+        <Button
+          className={styles.addButton}
+          onClick={openAddDialog}
+          aria-label="Add Customer"
+        >
+          <LuPlus aria-hidden="true" />
+          Add Customer
+        </Button>
+      </header>
+
+      <CustomerSearchFilter
+        search={search}
+        onSearchChange={setSearch}
+        statusFilter={statusFilter}
+        onStatusFilterChange={setStatusFilter}
+        onClear={clearFilters}
+      />
+
+      <p className={styles.summary}>
+        Showing {filteredCustomers.length} of {customers.length} customers
+      </p>
+
+      <CustomersTable
+        customers={filteredCustomers}
+        hasActiveFilters={hasActiveFilters}
+        onSelect={setSelectedCustomer}
+        onEdit={openEditDialog}
+        onDelete={openDeleteDialog}
+        onResetFilters={clearFilters}
+      />
+
+      <CustomerDetailsDialog
+        customer={selectedCustomer}
+        orders={selectedCustomerOrders}
+        open={selectedCustomer !== null}
+        onClose={() => setSelectedCustomer(null)}
+      />
+
+      <CustomerFormDialog
+        open={dialogState.open}
+        mode={dialogState.mode}
+        customer={dialogState.customer}
+        onClose={closeFormDialog}
+        onSave={handleSaveCustomer}
+        onConfirmDelete={handleConfirmDelete}
+      />
+    </div>
+  );
+};
+
+export default Customers;

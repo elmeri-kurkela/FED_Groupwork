@@ -1,0 +1,103 @@
+.content {
+  width: min(480px, calc(100% - 32px));
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.title {
+  color: var(--text-h);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.errorBanner {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.fieldLabel {
+  color: var(--text-h);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.input,
+.selectField {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text-h);
+}
+
+.selectRoot {
+  width: 100%;
+}
+
+.errorText {
+  color: #b91c1c;
+  font-size: 0.8rem;
+}
+
+.deleteMessage {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.deleteHighlight {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cancelButton {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text-h);
+}
+
+.cancelButton:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.submitButton {
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+}
+
+.submitButton:hover {
+  background: #5244c7;
+  border-color: #5244c7;
+}
+
+.dangerButton {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #dc2626;
+}
+
+.dangerButton:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}

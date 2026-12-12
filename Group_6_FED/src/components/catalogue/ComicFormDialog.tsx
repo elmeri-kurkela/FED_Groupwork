@@ -7,7 +7,7 @@ import {
   Button,
   NativeSelect,
 } from "@chakra-ui/react";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import type { ComicBook, ComicCategory, ComicCondition } from "../../types";
 import { COMIC_CATEGORIES, COMIC_CONDITIONS } from "../../types";
 
@@ -67,22 +67,18 @@ const validate = (v: FormValues): FormErrors => {
   return errors;
 };
 
-export default function ComicFormDialog({
-  comic,
-  open,
-  onClose,
-  onSave,
-}: ComicFormDialogProps) {
-  const isEdit = comic !== null;
-  const [values, setValues] = useState<FormValues>(emptyValues);
-  const [errors, setErrors] = useState<FormErrors>({});
+interface ComicFormBodyProps {
+  comic: ComicBook | null;
+  onClose: () => void;
+  onSave: (comic: ComicBook) => void;
+}
 
-  useEffect(() => {
-    if (open) {
-      setValues(comic ? toFormValues(comic) : emptyValues);
-      setErrors({});
-    }
-  }, [open, comic]);
+function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
+  const isEdit = comic !== null;
+  const [values, setValues] = useState<FormValues>(
+    comic ? toFormValues(comic) : emptyValues,
+  );
+  const [errors, setErrors] = useState<FormErrors>({});
 
   const handleChange =
     (field: keyof FormValues) =>
@@ -110,6 +106,126 @@ export default function ComicFormDialog({
   };
 
   return (
+    <>
+      <Dialog.Header>
+        <Dialog.Title>{isEdit ? "Edit comic" : "Add comic"}</Dialog.Title>
+      </Dialog.Header>
+      <Dialog.Body>
+        <form id="comic-form" onSubmit={handleSubmit}>
+          <Field.Root invalid={!!errors.title}>
+            <Field.Label>Title</Field.Label>
+            <Input
+              value={values.title}
+              onChange={handleChange("title")}
+            />
+            <Field.ErrorText>{errors.title}</Field.ErrorText>
+          </Field.Root>
+
+          <Field.Root invalid={!!errors.author}>
+            <Field.Label>Author</Field.Label>
+            <Input
+              value={values.author}
+              onChange={handleChange("author")}
+            />
+            <Field.ErrorText>{errors.author}</Field.ErrorText>
+          </Field.Root>
+
+          <Field.Root invalid={!!errors.publisher}>
+            <Field.Label>Publisher</Field.Label>
+            <Input
+              value={values.publisher}
+              onChange={handleChange("publisher")}
+            />
+            <Field.ErrorText>{errors.publisher}</Field.ErrorText>
+          </Field.Root>
+
+          <Field.Root invalid={!!errors.publicationYear}>
+            <Field.Label>Publication year</Field.Label>
+            <Input
+              value={values.publicationYear}
+              type="number"
+              onChange={handleChange("publicationYear")}
+            />
+            <Field.ErrorText>{errors.publicationYear}</Field.ErrorText>
+          </Field.Root>
+
+          <Field.Root>
+            <Field.Label>Condition</Field.Label>
+            <NativeSelect.Root>
+              <NativeSelect.Field
+                value={values.condition}
+                onChange={handleChange("condition")}
+              >
+                {COMIC_CONDITIONS.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </NativeSelect.Field>
+              <NativeSelect.Indicator />
+            </NativeSelect.Root>
+          </Field.Root>
+
+          <Field.Root invalid={!!errors.price}>
+            <Field.Label>Price</Field.Label>
+            <Input
+              value={values.price}
+              type="number"
+              step="0.01"
+              onChange={handleChange("price")}
+            />
+            <Field.ErrorText>{errors.price}</Field.ErrorText>
+          </Field.Root>
+
+          <Field.Root>
+            <Field.Label>Category</Field.Label>
+            <NativeSelect.Root>
+              <NativeSelect.Field
+                value={values.category}
+                onChange={handleChange("category")}
+              >
+                {COMIC_CATEGORIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </NativeSelect.Field>
+              <NativeSelect.Indicator />
+            </NativeSelect.Root>
+          </Field.Root>
+
+          <Field.Root invalid={!!errors.stock}>
+            <Field.Label>Stock</Field.Label>
+            <Input
+              value={values.stock}
+              type="number"
+              onChange={handleChange("stock")}
+            />
+            <Field.ErrorText>{errors.stock}</Field.ErrorText>
+          </Field.Root>
+        </form>
+      </Dialog.Body>
+      <Dialog.Footer>
+        <Dialog.ActionTrigger asChild>
+          <Button variant="outline">Cancel</Button>
+        </Dialog.ActionTrigger>
+        <Button type="submit" form="comic-form">
+          Save
+        </Button>
+      </Dialog.Footer>
+    </>
+  );
+}
+
+export default function ComicFormDialog({
+  comic,
+  open,
+  onClose,
+  onSave,
+}: ComicFormDialogProps) {
+  const formKey = `${open ? "open" : "closed"}-${comic?.id ?? "new"}`;
+
+  return (
     <Dialog.Root
       open={open}
       onOpenChange={(e) => {
@@ -120,112 +236,14 @@ export default function ComicFormDialog({
         <Dialog.Backdrop />
         <Dialog.Positioner>
           <Dialog.Content>
-            <Dialog.Header>
-              <Dialog.Title>{isEdit ? "Edit comic" : "Add comic"}</Dialog.Title>
-            </Dialog.Header>
-            <Dialog.Body>
-              <form id="comic-form" onSubmit={handleSubmit}>
-                <Field.Root invalid={!!errors.title}>
-                  <Field.Label>Title</Field.Label>
-                  <Input
-                    value={values.title}
-                    onChange={handleChange("title")}
-                  />
-                  <Field.ErrorText>{errors.title}</Field.ErrorText>
-                </Field.Root>
-
-                <Field.Root invalid={!!errors.author}>
-                  <Field.Label>Author</Field.Label>
-                  <Input
-                    value={values.author}
-                    onChange={handleChange("author")}
-                  />
-                  <Field.ErrorText>{errors.author}</Field.ErrorText>
-                </Field.Root>
-
-                <Field.Root invalid={!!errors.publisher}>
-                  <Field.Label>Publisher</Field.Label>
-                  <Input
-                    value={values.publisher}
-                    onChange={handleChange("publisher")}
-                  />
-                  <Field.ErrorText>{errors.publisher}</Field.ErrorText>
-                </Field.Root>
-
-                <Field.Root invalid={!!errors.publicationYear}>
-                  <Field.Label>Publication year</Field.Label>
-                  <Input
-                    value={values.publicationYear}
-                    type="number"
-                    onChange={handleChange("publicationYear")}
-                  />
-                  <Field.ErrorText>{errors.publicationYear}</Field.ErrorText>
-                </Field.Root>
-
-                <Field.Root>
-                  <Field.Label>Condition</Field.Label>
-                  <NativeSelect.Root>
-                    <NativeSelect.Field
-                      value={values.condition}
-                      onChange={handleChange("condition")}
-                    >
-                      {COMIC_CONDITIONS.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </NativeSelect.Field>
-                    <NativeSelect.Indicator />
-                  </NativeSelect.Root>
-                </Field.Root>
-
-                <Field.Root invalid={!!errors.price}>
-                  <Field.Label>Price</Field.Label>
-                  <Input
-                    value={values.price}
-                    type="number"
-                    step="0.01"
-                    onChange={handleChange("price")}
-                  />
-                  <Field.ErrorText>{errors.price}</Field.ErrorText>
-                </Field.Root>
-
-                <Field.Root>
-                  <Field.Label>Category</Field.Label>
-                  <NativeSelect.Root>
-                    <NativeSelect.Field
-                      value={values.category}
-                      onChange={handleChange("category")}
-                    >
-                      {COMIC_CATEGORIES.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </NativeSelect.Field>
-                    <NativeSelect.Indicator />
-                  </NativeSelect.Root>
-                </Field.Root>
-
-                <Field.Root invalid={!!errors.stock}>
-                  <Field.Label>Stock</Field.Label>
-                  <Input
-                    value={values.stock}
-                    type="number"
-                    onChange={handleChange("stock")}
-                  />
-                  <Field.ErrorText>{errors.stock}</Field.ErrorText>
-                </Field.Root>
-              </form>
-            </Dialog.Body>
-            <Dialog.Footer>
-              <Dialog.ActionTrigger asChild>
-                <Button variant="outline">Cancel</Button>
-              </Dialog.ActionTrigger>
-              <Button type="submit" form="comic-form">
-                Save
-              </Button>
-            </Dialog.Footer>
+            {open && (
+              <ComicFormBody
+                key={formKey}
+                comic={comic}
+                onClose={onClose}
+                onSave={onSave}
+              />
+            )}
             <Dialog.CloseTrigger asChild>
               <CloseButton size="sm" />
             </Dialog.CloseTrigger>

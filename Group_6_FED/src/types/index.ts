@@ -26,7 +26,9 @@ export const COMIC_CATEGORIES = [
 
 export type ComicCategory = (typeof COMIC_CATEGORIES)[number];
 
-export type MembershipStatus = "Active" | "Expired" | "None";
+export const MEMBERSHIP_STATUSES = ["Active", "Expired", "None"] as const;
+
+export type MembershipStatus = (typeof MEMBERSHIP_STATUSES)[number];
 
 export type OrderStatus = "New" | "Processing" | "Completed" | "Cancelled";
 

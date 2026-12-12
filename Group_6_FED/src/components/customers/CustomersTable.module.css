@@ -1,0 +1,139 @@
+.wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.headerCell {
+  padding: 12px 16px;
+  color: var(--text-h);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  background: #fafafe;
+  border-bottom: 1px solid var(--border);
+}
+
+.actionsHeader {
+  text-align: right;
+}
+
+.row {
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.row:hover {
+  background: rgba(98, 84, 217, 0.06);
+}
+
+.cell {
+  padding: 12px 16px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.row:last-child .cell {
+  border-bottom: none;
+}
+
+.nameCell {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.actionsCell {
+  text-align: right;
+}
+
+.actions {
+  display: inline-flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.actionButton {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text-h);
+}
+
+.actionButton:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.deleteButton {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.deleteButton:hover {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.badgeActive {
+  background: #ecfdf3;
+  color: #027a48;
+  border: 1px solid #abefc6;
+}
+
+.badgeExpired {
+  background: #fffaeb;
+  color: #b54708;
+  border: 1px solid #fedf89;
+}
+
+.badgeNone {
+  background: #f4f4f8;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.emptyState {
+  padding: 40px 24px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.emptyText {
+  margin: 0 0 14px;
+  color: var(--text);
+}
+
+.resetButton {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text-h);
+}
+
+.resetButton:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
