@@ -1,11 +1,11 @@
 import { useState, useMemo } from "react";
-import ComicsTable from "../components/ComicsTable";
+import ComicsTable from "../components/catalogue/ComicsTable";
 import { mockComics, COMIC_CATEGORIES, COMIC_CONDITIONS } from "../types";
 import type { ComicCategory, ComicCondition, ComicBook } from "../types";
 import { Input, NativeSelect, Button } from "@chakra-ui/react";
 import styles from "./Catalogue.module.css";
 
-import ComicDetailsDialog from "../components/ComicDetailsDialog";
+import ComicDetailsDialog from "../components/catalogue/ComicDetailsDialog";
 
 // import { useAppContext } from "../context/AppContext"
 

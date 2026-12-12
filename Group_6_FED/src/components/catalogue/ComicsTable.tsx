@@ -1,5 +1,5 @@
 import { Table, Text } from "@chakra-ui/react";
-import type { ComicBook } from "../types";
+import type { ComicBook } from "../../types";
 import styles from "./ComicsTable.module.css";
 
 interface ComicsTableProps {

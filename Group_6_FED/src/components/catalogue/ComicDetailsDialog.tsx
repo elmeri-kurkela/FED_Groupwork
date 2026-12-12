@@ -1,5 +1,5 @@
 import { CloseButton, Dialog, Portal, Text } from "@chakra-ui/react";
-import type { ComicBook } from "../types";
+import type { ComicBook } from "../../types";
 
 interface ComicDetailsDialogProps {
   comic: ComicBook | null;
