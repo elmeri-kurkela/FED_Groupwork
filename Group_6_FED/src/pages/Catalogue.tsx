@@ -1,8 +1,10 @@
 import { useState, useMemo } from "react";
 import ComicsTable from "../components/ComicsTable";
 import { mockComics, COMIC_CATEGORIES, COMIC_CONDITIONS } from "../types";
-import type { ComicCategory, ComicCondition } from "../types";
+import type { ComicCategory, ComicCondition, ComicBook } from "../types";
 import { Input, NativeSelect, Button } from "@chakra-ui/react";
+
+import DetailsDialog from "../components/DetailsDialog";
 
 // import { useAppContext } from "../context/AppContext"
 
@@ -12,6 +14,8 @@ const Catalogue = () => {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<ComicCategory | "">("");
   const [condition, setCondition] = useState<ComicCondition | "">("");
+
+  const [selectedComic, setSelectedComic] = useState<ComicBook | null>(null);
 
   const clearFilters = () => {
     setSearch("");
@@ -75,7 +79,13 @@ const Catalogue = () => {
         Clear all filters
       </Button>
 
-      <ComicsTable comics={filtered} />
+      <ComicsTable comics={filtered} onSelect={setSelectedComic} />
+
+      <DetailsDialog
+        comic={selectedComic}
+        open={selectedComic !== null}
+        onClose={() => setSelectedComic(null)}
+      />
     </>
   );
 };

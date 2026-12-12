@@ -3,9 +3,10 @@ import type { ComicBook } from "../types";
 
 interface ComicsTableProps {
   comics: ComicBook[];
+  onSelect: (comic: ComicBook) => void;
 }
 
-export default function ComicsTable({ comics }: ComicsTableProps) {
+export default function ComicsTable({ comics, onSelect }: ComicsTableProps) {
   if (comics.length === 0) {
     return <Text>There are no comics that match your filters.</Text>;
   }
@@ -24,7 +25,7 @@ export default function ComicsTable({ comics }: ComicsTableProps) {
       </Table.Header>
       <Table.Body>
         {comics.map((c) => (
-          <Table.Row key={c.id}>
+          <Table.Row key={c.id} onClick={() => onSelect(c)} cursor="pointer">
             <Table.Cell>{c.title}</Table.Cell>
             <Table.Cell>{c.author}</Table.Cell>
             <Table.Cell>{c.category}</Table.Cell>
