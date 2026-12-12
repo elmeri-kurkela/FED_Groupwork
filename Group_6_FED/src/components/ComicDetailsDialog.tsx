@@ -1,17 +1,17 @@
 import { CloseButton, Dialog, Portal, Text } from "@chakra-ui/react";
 import type { ComicBook } from "../types";
 
-interface DetailsDialogProps {
+interface ComicDetailsDialogProps {
   comic: ComicBook | null;
   open: boolean;
   onClose: () => void;
 }
 
-export default function DetailsDialog({
+export default function ComicDetailsDialog({
   comic,
   open,
   onClose,
-}: DetailsDialogProps) {
+}: ComicDetailsDialogProps) {
   return (
     <Dialog.Root
       open={open}

@@ -4,7 +4,7 @@ import { mockComics, COMIC_CATEGORIES, COMIC_CONDITIONS } from "../types";
 import type { ComicCategory, ComicCondition, ComicBook } from "../types";
 import { Input, NativeSelect, Button } from "@chakra-ui/react";
 
-import DetailsDialog from "../components/DetailsDialog";
+import ComicDetailsDialog from "../components/ComicDetailsDialog";
 
 // import { useAppContext } from "../context/AppContext"
 
@@ -81,7 +81,7 @@ const Catalogue = () => {
 
       <ComicsTable comics={filtered} onSelect={setSelectedComic} />
 
-      <DetailsDialog
+      <ComicDetailsDialog
         comic={selectedComic}
         open={selectedComic !== null}
         onClose={() => setSelectedComic(null)}
