@@ -1,19 +1,36 @@
 import { useMemo, useState } from "react";
+import OrderDetailsDialog from "../components/orders/OrderDetailsDialog";
 import OrdersFilter from "../components/orders/OrdersFilter";
 import OrdersTable from "../components/orders/OrdersTable";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import {
+  mockComics,
   mockCustomers,
   mockOrders,
+  type ComicBook,
   type Order,
   type OrderStatus,
 } from "../types";
+import { canChangeStatus, restoreStock } from "../utils/orderUtils";
 import styles from "./Orders.module.css";
 
 const Orders = () => {
   // Saved in localStorage so orders survive a page reload
-  const [orders] = useLocalStorage<Order[]>("group6-orders", mockOrders);
+  const [orders, setOrders] = useLocalStorage<Order[]>(
+    "group6-orders",
+    mockOrders,
+  );
+  // Our own copy of the comics so we can track stock when orders change.
+  // TODO: switch to the shared app state once it exists.
+  const [comics, setComics] = useLocalStorage<ComicBook[]>(
+    "group6-order-comics",
+    mockComics,
+  );
   const customers = mockCustomers;
+
+  // Store only the id, so the dialog always shows the latest order data
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
+  const selectedOrder = orders.find((o) => o.id === selectedOrderId) ?? null;
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<OrderStatus | "">("");
@@ -36,6 +53,19 @@ const Orders = () => {
   const clearFilters = () => {
     setSearch("");
     setStatusFilter("");
+  };
+
+  const handleStatusChange = (order: Order, newStatus: OrderStatus) => {
+    if (!canChangeStatus(order.status, newStatus)) return;
+
+    setOrders((prev) =>
+      prev.map((o) => (o.id === order.id ? { ...o, status: newStatus } : o)),
+    );
+
+    // A cancelled order puts its comics back into inventory
+    if (newStatus === "Cancelled") {
+      setComics((prev) => restoreStock(prev, order.items));
+    }
   };
 
   const hasActiveFilters = search !== "" || statusFilter !== "";
@@ -68,8 +98,17 @@ const Orders = () => {
         orders={filteredOrders}
         customers={customers}
         hasActiveFilters={hasActiveFilters}
-        onSelect={() => {}}
+        onSelect={(order) => setSelectedOrderId(order.id)}
         onResetFilters={clearFilters}
+      />
+
+      <OrderDetailsDialog
+        order={selectedOrder}
+        customer={customers.find((c) => c.id === selectedOrder?.customerId)}
+        comics={comics}
+        open={selectedOrder !== null}
+        onClose={() => setSelectedOrderId(null)}
+        onStatusChange={handleStatusChange}
       />
     </div>
   );
