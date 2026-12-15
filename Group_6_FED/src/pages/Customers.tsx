@@ -127,6 +127,7 @@ const Customers = () => {
 
         <Button
           className={styles.addButton}
+          disabled={isLoading}
           onClick={openAddDialog}
           aria-label="Add Customer"
         >

@@ -44,7 +44,9 @@ const Catalogue = () => {
     <div className={styles.catalogue}>
       <header className={styles.header}>
         <h1 className={styles.title}>Catalogue</h1>
-        <Button onClick={() => setFormOpen(true)}>Add comic</Button>
+        <Button disabled={isLoading} onClick={() => setFormOpen(true)}>
+          Add comic
+        </Button>
       </header>
 
       {isLoading ? (

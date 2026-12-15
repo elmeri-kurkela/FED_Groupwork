@@ -94,6 +94,7 @@ const Orders = () => {
 
         <Button
           className={styles.addButton}
+          disabled={isLoading}
           onClick={() => setIsCreateOpen(true)}
           aria-label="Create new order"
         >
