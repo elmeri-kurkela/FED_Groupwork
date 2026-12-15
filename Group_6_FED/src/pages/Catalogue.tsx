@@ -118,6 +118,8 @@ const Catalogue = () => {
         comic={selectedComic}
         open={selectedComic !== null}
         onClose={() => setSelectedComic(null)}
+        onEdit={(comic) => console.log("TODO: Edit", comic)}
+        onDelete={(comic) => console.log("TODO: Delete", comic)}
       />
 
       <ComicFormDialog

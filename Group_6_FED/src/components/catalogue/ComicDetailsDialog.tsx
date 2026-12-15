@@ -1,4 +1,4 @@
-import { CloseButton, Dialog, Portal } from "@chakra-ui/react";
+import { CloseButton, Dialog, Portal, Button } from "@chakra-ui/react";
 import type { ComicBook } from "../../types";
 import styles from "./ComicDetailsDialog.module.css";
 
@@ -6,12 +6,16 @@ interface ComicDetailsDialogProps {
   comic: ComicBook | null;
   open: boolean;
   onClose: () => void;
+  onEdit: (comic: ComicBook) => void;
+  onDelete: (comic: ComicBook) => void;
 }
 
 export default function ComicDetailsDialog({
   comic,
   open,
   onClose,
+  onEdit,
+  onDelete,
 }: ComicDetailsDialogProps) {
   return (
     <Dialog.Root
@@ -55,6 +59,22 @@ export default function ComicDetailsDialog({
                 </dl>
               )}
             </Dialog.Body>
+            {comic && (
+              <Dialog.Footer className={styles.footer}>
+                <Button
+                  className={styles.dangerButton}
+                  onClick={() => onDelete(comic)}
+                >
+                  Delete
+                </Button>
+                <Button
+                  className={styles.primaryButton}
+                  onClick={() => onEdit(comic)}
+                >
+                  Edit
+                </Button>
+              </Dialog.Footer>
+            )}
             <Dialog.CloseTrigger asChild>
               <CloseButton size="sm" />
             </Dialog.CloseTrigger>
