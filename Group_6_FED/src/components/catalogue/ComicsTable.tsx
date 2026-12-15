@@ -1,4 +1,4 @@
-import { Table, Text } from "@chakra-ui/react";
+import { Table } from "@chakra-ui/react";
 import type { ComicBook } from "../../types";
 import styles from "./ComicsTable.module.css";
 
@@ -9,7 +9,13 @@ interface ComicsTableProps {
 
 export default function ComicsTable({ comics, onSelect }: ComicsTableProps) {
   if (comics.length === 0) {
-    return <Text>There are no comics that match your filters.</Text>;
+    return (
+      <div className={styles.emptyState}>
+        <p className={styles.emptyText}>
+          There are no comics that match your filters.
+        </p>
+      </div>
+    );
   }
 
   return (
@@ -48,7 +54,9 @@ export default function ComicsTable({ comics, onSelect }: ComicsTableProps) {
               className={styles.row}
               onClick={() => onSelect(c)}
             >
-              <Table.Cell className={styles.cell}>{c.title}</Table.Cell>
+              <Table.Cell className={`${styles.cell} ${styles.titleCell}`}>
+                {c.title}
+              </Table.Cell>
               <Table.Cell className={styles.cell}>{c.author}</Table.Cell>
               <Table.Cell className={styles.cell}>{c.category}</Table.Cell>
               <Table.Cell className={styles.cell}>{c.condition}</Table.Cell>
