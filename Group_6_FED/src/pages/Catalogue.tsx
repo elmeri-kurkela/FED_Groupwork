@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import ComicsTable from "../components/catalogue/ComicsTable";
+import DeleteComicDialog from "../components/catalogue/DeleteComicDialog";
 import { mockComics, COMIC_CATEGORIES, COMIC_CONDITIONS } from "../types";
 import type { ComicCategory, ComicCondition, ComicBook } from "../types";
 import { Input, NativeSelect, Button } from "@chakra-ui/react";
@@ -21,6 +22,8 @@ const Catalogue = () => {
   const [selectedComic, setSelectedComic] = useState<ComicBook | null>(null);
 
   const [formOpen, setFormOpen] = useState(false);
+
+  const [comicToDelete, setComicToDelete] = useState<ComicBook | null>(null);
 
   const clearFilters = () => {
     setSearch("");
@@ -119,7 +122,10 @@ const Catalogue = () => {
         open={selectedComic !== null}
         onClose={() => setSelectedComic(null)}
         onEdit={(comic) => console.log("TODO: Edit", comic)}
-        onDelete={(comic) => console.log("TODO: Delete", comic)}
+        onDelete={(comic) => {
+          setSelectedComic(null);
+          setComicToDelete(comic);
+        }}
       />
 
       <ComicFormDialog
@@ -128,6 +134,13 @@ const Catalogue = () => {
         onClose={() => setFormOpen(false)}
         // TEMP: will be saved through the context
         onSave={(comic) => console.log("Saved", comic)}
+      />
+
+      <DeleteComicDialog
+        comic={comicToDelete}
+        open={comicToDelete !== null}
+        onClose={() => setComicToDelete(null)}
+        onConfirm={(comic) => console.log("TODO: delete via context", comic)} //temp
       />
     </div>
   );
