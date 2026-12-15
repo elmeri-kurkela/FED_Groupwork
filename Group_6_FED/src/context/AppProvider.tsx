@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { mockComics, mockCustomers, mockOrders } from "../types";
+import { mockComics, mockCustomers, mockOrders } from "../data/mockData";
 import type { ComicBook, Customer, Order } from "../types";
 import { AppContext } from "./AppContext";
 
