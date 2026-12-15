@@ -9,13 +9,22 @@ interface AppProviderProps {
 }
 
 export const AppProvider = ({ children }: AppProviderProps) => {
+  const [isLoading] = useState(false);
   const [comics, setComics] = useLocalStorage("group6-order-comics", mockComics);
   const [customers, setCustomers] = useState<Customer[]>(mockCustomers);
   const [orders, setOrders] = useLocalStorage("group6-orders", mockOrders);
 
   return (
     <AppContext.Provider
-      value={{ comics, customers, orders, setComics, setCustomers, setOrders }}
+      value={{
+        comics,
+        customers,
+        orders,
+        isLoading,
+        setComics,
+        setCustomers,
+        setOrders,
+      }}
     >
       {children}
     </AppContext.Provider>

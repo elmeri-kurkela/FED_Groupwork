@@ -7,6 +7,7 @@ import CreateOrderDialog, {
 import OrderDetailsDialog from "../components/orders/OrderDetailsDialog";
 import OrdersFilter from "../components/orders/OrdersFilter";
 import OrdersTable from "../components/orders/OrdersTable";
+import DataLoading from "../components/ui/DataLoading";
 import type { Order, OrderStatus } from "../types";
 import { useAppContext } from "../context/useAppContext";
 import {
@@ -18,7 +19,8 @@ import {
 import styles from "./Orders.module.css";
 
 const Orders = () => {
-  const { comics, customers, orders, setComics, setOrders } = useAppContext();
+  const { comics, customers, isLoading, orders, setComics, setOrders } =
+    useAppContext();
 
   // Store only the id, so the dialog always shows the latest order data
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
@@ -100,6 +102,10 @@ const Orders = () => {
         </Button>
       </header>
 
+      {isLoading ? (
+        <DataLoading />
+      ) : (
+        <>
       <OrdersFilter
         search={search}
         onSearchChange={setSearch}
@@ -136,6 +142,8 @@ const Orders = () => {
         onClose={() => setIsCreateOpen(false)}
         onCreate={handleCreateOrder}
       />
+        </>
+      )}
     </div>
   );
 };

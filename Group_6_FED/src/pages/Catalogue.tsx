@@ -7,11 +7,12 @@ import styles from "./Catalogue.module.css";
 
 import ComicDetailsDialog from "../components/catalogue/ComicDetailsDialog";
 import ComicFormDialog from "../components/catalogue/ComicFormDialog";
+import DataLoading from "../components/ui/DataLoading";
 
 import { useAppContext } from "../context/useAppContext";
 
 const Catalogue = () => {
-  const { comics, setComics } = useAppContext();
+  const { comics, isLoading, setComics } = useAppContext();
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<ComicCategory | "">("");
@@ -46,6 +47,10 @@ const Catalogue = () => {
         <Button onClick={() => setFormOpen(true)}>Add comic</Button>
       </header>
 
+      {isLoading ? (
+        <DataLoading />
+      ) : (
+        <>
       <div className={styles.filters}>
         <Input
           placeholder="Search title / author"
@@ -104,6 +109,8 @@ const Catalogue = () => {
         onClose={() => setFormOpen(false)}
         onSave={(comic) => setComics((current) => [comic, ...current])}
       />
+        </>
+      )}
     </div>
   );
 };
