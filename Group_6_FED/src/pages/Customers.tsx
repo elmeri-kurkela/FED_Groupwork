@@ -8,6 +8,7 @@ import CustomerFormDialog, {
 } from "../components/customers/CustomerFormDialog";
 import CustomerSearchFilter from "../components/customers/CustomerSearchFilter";
 import CustomersTable from "../components/customers/CustomersTable";
+import DataLoading from "../components/ui/DataLoading";
 import type { Customer, MembershipStatus, Order } from "../types";
 import { useAppContext } from "../context/useAppContext";
 import styles from "./Customers.module.css";
@@ -25,7 +26,8 @@ const CLOSED_DIALOG_STATE: DialogState = {
 };
 
 const Customers = () => {
-  const { comics, customers, orders, setCustomers } = useAppContext();
+  const { comics, customers, isLoading, orders, setCustomers } =
+    useAppContext();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<MembershipStatus | "">("");
 
@@ -125,6 +127,7 @@ const Customers = () => {
 
         <Button
           className={styles.addButton}
+          disabled={isLoading}
           onClick={openAddDialog}
           aria-label="Add Customer"
         >
@@ -133,6 +136,10 @@ const Customers = () => {
         </Button>
       </header>
 
+      {isLoading ? (
+        <DataLoading />
+      ) : (
+        <>
       <CustomerSearchFilter
         search={search}
         onSearchChange={setSearch}
@@ -170,6 +177,8 @@ const Customers = () => {
         onSave={handleSaveCustomer}
         onConfirmDelete={handleConfirmDelete}
       />
+        </>
+      )}
     </div>
   );
 };

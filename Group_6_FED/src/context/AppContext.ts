@@ -7,6 +7,7 @@ import type {
 } from "../types";
 
 export interface AppContextValue extends AppState {
+  isLoading: boolean;
   setComics: Dispatch<SetStateAction<ComicBook[]>>;
   setCustomers: Dispatch<SetStateAction<Customer[]>>;
   setOrders: Dispatch<SetStateAction<Order[]>>;

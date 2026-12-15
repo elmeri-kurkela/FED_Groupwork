@@ -9,11 +9,12 @@ import styles from "./Catalogue.module.css";
 
 import ComicDetailsDialog from "../components/catalogue/ComicDetailsDialog";
 import ComicFormDialog from "../components/catalogue/ComicFormDialog";
+import DataLoading from "../components/ui/DataLoading";
 
 import { useAppContext } from "../context/useAppContext";
 
 const Catalogue = () => {
-  const { comics, setComics } = useAppContext();
+  const { comics, isLoading, setComics } = useAppContext();
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<ComicCategory | "">("");
@@ -60,12 +61,20 @@ const Catalogue = () => {
           </p>
         </div>
 
-        <Button className={styles.addButton} onClick={openAddForm}>
+        <Button
+          className={styles.addButton}
+          disabled={isLoading}
+          onClick={openAddForm}
+        >
           <LuPlus aria-hidden="true" />
-          Add Comic
+          Add comic
         </Button>
       </header>
 
+      {isLoading ? (
+        <DataLoading />
+      ) : (
+        <>
       <div className={styles.filters}>
         <Input
           className={styles.searchInput}
@@ -159,6 +168,8 @@ const Catalogue = () => {
           setComics((current) => current.filter((c) => c.id !== comic.id))
         }
       />
+        </>
+      )}
     </div>
   );
 };
