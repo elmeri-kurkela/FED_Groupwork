@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import ComicsTable from "../components/catalogue/ComicsTable";
+import DeleteComicDialog from "../components/catalogue/DeleteComicDialog";
 import { COMIC_CATEGORIES, COMIC_CONDITIONS } from "../types";
 import type { ComicCategory, ComicCondition, ComicBook } from "../types";
 import { Input, NativeSelect, Button } from "@chakra-ui/react";
@@ -21,11 +22,19 @@ const Catalogue = () => {
   const [selectedComic, setSelectedComic] = useState<ComicBook | null>(null);
 
   const [formOpen, setFormOpen] = useState(false);
+  const [editingComic, setEditingComic] = useState<ComicBook | null>(null);
+
+  const [comicToDelete, setComicToDelete] = useState<ComicBook | null>(null);
 
   const clearFilters = () => {
     setSearch("");
     setCategory("");
     setCondition("");
+  };
+
+  const openAddForm = () => {
+    setEditingComic(null);
+    setFormOpen(true);
   };
 
   const filtered = useMemo(() => {
@@ -51,7 +60,7 @@ const Catalogue = () => {
           </p>
         </div>
 
-        <Button className={styles.addButton} onClick={() => setFormOpen(true)}>
+        <Button className={styles.addButton} onClick={openAddForm}>
           <LuPlus aria-hidden="true" />
           Add Comic
         </Button>
@@ -118,13 +127,37 @@ const Catalogue = () => {
         comic={selectedComic}
         open={selectedComic !== null}
         onClose={() => setSelectedComic(null)}
+        onEdit={(comic) => {
+          setSelectedComic(null);
+          setEditingComic(comic);
+          setFormOpen(true);
+        }}
+        onDelete={(comic) => {
+          setSelectedComic(null);
+          setComicToDelete(comic);
+        }}
       />
 
       <ComicFormDialog
-        comic={null}
+        comic={editingComic}
         open={formOpen}
         onClose={() => setFormOpen(false)}
-        onSave={(comic) => setComics((current) => [comic, ...current])}
+        onSave={(comic) =>
+          setComics((current) =>
+            editingComic
+              ? current.map((c) => (c.id === comic.id ? comic : c))
+              : [comic, ...current],
+          )
+        }
+      />
+
+      <DeleteComicDialog
+        comic={comicToDelete}
+        open={comicToDelete !== null}
+        onClose={() => setComicToDelete(null)}
+        onConfirm={(comic) =>
+          setComics((current) => current.filter((c) => c.id !== comic.id))
+        }
       />
     </div>
   );
