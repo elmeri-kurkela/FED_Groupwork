@@ -22,6 +22,7 @@ const Catalogue = () => {
   const [selectedComic, setSelectedComic] = useState<ComicBook | null>(null);
 
   const [formOpen, setFormOpen] = useState(false);
+  const [editingComic, setEditingComic] = useState<ComicBook | null>(null);
 
   const [comicToDelete, setComicToDelete] = useState<ComicBook | null>(null);
 
@@ -29,6 +30,11 @@ const Catalogue = () => {
     setSearch("");
     setCategory("");
     setCondition("");
+  };
+
+  const openAddForm = () => {
+    setEditingComic(null);
+    setFormOpen(true);
   };
 
   const filtered = useMemo(() => {
@@ -54,7 +60,7 @@ const Catalogue = () => {
           </p>
         </div>
 
-        <Button className={styles.addButton} onClick={() => setFormOpen(true)}>
+        <Button className={styles.addButton} onClick={openAddForm}>
           <LuPlus aria-hidden="true" />
           Add Comic
         </Button>
@@ -121,7 +127,11 @@ const Catalogue = () => {
         comic={selectedComic}
         open={selectedComic !== null}
         onClose={() => setSelectedComic(null)}
-        onEdit={(comic) => console.log("TODO: Edit", comic)}
+        onEdit={(comic) => {
+          setSelectedComic(null);
+          setEditingComic(comic);
+          setFormOpen(true);
+        }}
         onDelete={(comic) => {
           setSelectedComic(null);
           setComicToDelete(comic);
@@ -129,11 +139,13 @@ const Catalogue = () => {
       />
 
       <ComicFormDialog
-        comic={null}
+        comic={editingComic}
         open={formOpen}
         onClose={() => setFormOpen(false)}
         // TEMP: will be saved through the context
-        onSave={(comic) => console.log("Saved", comic)}
+        onSave={(comic) =>
+          console.log(editingComic ? "Updated" : "Added", comic)
+        }
       />
 
       <DeleteComicDialog
