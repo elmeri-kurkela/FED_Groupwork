@@ -1,16 +1,17 @@
 import { Button, CloseButton, Dialog, Portal } from "@chakra-ui/react";
-import {
-  mockComics,
-  type Customer,
-  type MembershipStatus,
-  type Order,
-  type OrderStatus,
+import type {
+  ComicBook,
+  Customer,
+  MembershipStatus,
+  Order,
+  OrderStatus,
 } from "../../types";
 import styles from "./CustomerDetailsDialog.module.css";
 
 interface CustomerDetailsDialogProps {
   customer: Customer | null;
   orders: Order[];
+  comics: ComicBook[];
   open: boolean;
   onClose: () => void;
 }
@@ -28,14 +29,15 @@ const ORDER_STATUS_CLASS: Record<OrderStatus, string> = {
   Cancelled: styles.statusCancelled,
 };
 
-function getComicTitle(comicId: string): string {
-  const comic = mockComics.find((item) => item.id === comicId);
+function getComicTitle(comicId: string, comics: ComicBook[]): string {
+  const comic = comics.find((item) => item.id === comicId);
   return comic ? comic.title : comicId;
 }
 
 export default function CustomerDetailsDialog({
   customer,
   orders,
+  comics,
   open,
   onClose,
 }: CustomerDetailsDialogProps) {
@@ -123,7 +125,7 @@ export default function CustomerDetailsDialog({
                                   className={styles.orderItem}
                                 >
                                   <span>
-                                    {getComicTitle(item.comicId)} ×{" "}
+                                    {getComicTitle(item.comicId, comics)} ×{" "}
                                     {item.quantity}
                                   </span>
                                   <span>
