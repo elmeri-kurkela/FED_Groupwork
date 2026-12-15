@@ -7,15 +7,8 @@ import CreateOrderDialog, {
 import OrderDetailsDialog from "../components/orders/OrderDetailsDialog";
 import OrdersFilter from "../components/orders/OrdersFilter";
 import OrdersTable from "../components/orders/OrdersTable";
-import { useLocalStorage } from "../hooks/useLocalStorage";
-import {
-  mockComics,
-  mockCustomers,
-  mockOrders,
-  type ComicBook,
-  type Order,
-  type OrderStatus,
-} from "../types";
+import type { Order, OrderStatus } from "../types";
+import { useAppContext } from "../context/useAppContext";
 import {
   calculateOrderTotal,
   canChangeStatus,
@@ -25,18 +18,7 @@ import {
 import styles from "./Orders.module.css";
 
 const Orders = () => {
-  // Saved in localStorage so orders survive a page reload
-  const [orders, setOrders] = useLocalStorage<Order[]>(
-    "group6-orders",
-    mockOrders,
-  );
-  // Our own copy of the comics so we can track stock when orders change.
-  // TODO: switch to the shared app state once it exists.
-  const [comics, setComics] = useLocalStorage<ComicBook[]>(
-    "group6-order-comics",
-    mockComics,
-  );
-  const customers = mockCustomers;
+  const { comics, customers, orders, setComics, setOrders } = useAppContext();
 
   // Store only the id, so the dialog always shows the latest order data
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);

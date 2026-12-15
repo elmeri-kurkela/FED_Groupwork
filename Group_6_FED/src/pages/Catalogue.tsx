@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import ComicsTable from "../components/catalogue/ComicsTable";
-import { mockComics, COMIC_CATEGORIES, COMIC_CONDITIONS } from "../types";
+import { COMIC_CATEGORIES, COMIC_CONDITIONS } from "../types";
 import type { ComicCategory, ComicCondition, ComicBook } from "../types";
 import { Input, NativeSelect, Button } from "@chakra-ui/react";
 import { LuPlus } from "react-icons/lu";
@@ -9,10 +9,10 @@ import styles from "./Catalogue.module.css";
 import ComicDetailsDialog from "../components/catalogue/ComicDetailsDialog";
 import ComicFormDialog from "../components/catalogue/ComicFormDialog";
 
-// import { useAppContext } from "../context/AppContext"
+import { useAppContext } from "../context/useAppContext";
 
 const Catalogue = () => {
-  const comics = mockComics; // TEMP: const { comics } = useAppContext();
+  const { comics, setComics } = useAppContext();
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<ComicCategory | "">("");
@@ -124,8 +124,7 @@ const Catalogue = () => {
         comic={null}
         open={formOpen}
         onClose={() => setFormOpen(false)}
-        // TEMP: will be saved through the context
-        onSave={(comic) => console.log("Saved", comic)}
+        onSave={(comic) => setComics((current) => [comic, ...current])}
       />
     </div>
   );
