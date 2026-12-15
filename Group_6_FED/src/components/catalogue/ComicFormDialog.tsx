@@ -10,6 +10,7 @@ import {
 import React, { useState } from "react";
 import type { ComicBook, ComicCategory, ComicCondition } from "../../types";
 import { COMIC_CATEGORIES, COMIC_CONDITIONS } from "../../types";
+import styles from "./ComicFormDialog.module.css";
 
 interface ComicFormDialogProps {
   comic: ComicBook | null;
@@ -108,51 +109,72 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
   return (
     <>
       <Dialog.Header>
-        <Dialog.Title>{isEdit ? "Edit comic" : "Add comic"}</Dialog.Title>
+        <Dialog.Title className={styles.title}>
+          {isEdit ? "Edit comic" : "Add comic"}
+        </Dialog.Title>
       </Dialog.Header>
       <Dialog.Body>
-        <form id="comic-form" onSubmit={handleSubmit}>
+        <form
+          id="comic-form"
+          className={styles.formFields}
+          onSubmit={handleSubmit}
+        >
           <Field.Root invalid={!!errors.title}>
-            <Field.Label>Title</Field.Label>
+            <Field.Label className={styles.fieldLabel}>Title</Field.Label>
             <Input
+              className={styles.input}
               value={values.title}
               onChange={handleChange("title")}
             />
-            <Field.ErrorText>{errors.title}</Field.ErrorText>
+            <Field.ErrorText className={styles.errorText}>
+              {errors.title}
+            </Field.ErrorText>
           </Field.Root>
 
           <Field.Root invalid={!!errors.author}>
-            <Field.Label>Author</Field.Label>
+            <Field.Label className={styles.fieldLabel}>Author</Field.Label>
             <Input
+              className={styles.input}
               value={values.author}
               onChange={handleChange("author")}
             />
-            <Field.ErrorText>{errors.author}</Field.ErrorText>
+            <Field.ErrorText className={styles.errorText}>
+              {errors.author}
+            </Field.ErrorText>
           </Field.Root>
 
           <Field.Root invalid={!!errors.publisher}>
-            <Field.Label>Publisher</Field.Label>
+            <Field.Label className={styles.fieldLabel}>Publisher</Field.Label>
             <Input
+              className={styles.input}
               value={values.publisher}
               onChange={handleChange("publisher")}
             />
-            <Field.ErrorText>{errors.publisher}</Field.ErrorText>
+            <Field.ErrorText className={styles.errorText}>
+              {errors.publisher}
+            </Field.ErrorText>
           </Field.Root>
 
           <Field.Root invalid={!!errors.publicationYear}>
-            <Field.Label>Publication year</Field.Label>
+            <Field.Label className={styles.fieldLabel}>
+              Publication year
+            </Field.Label>
             <Input
+              className={styles.input}
               value={values.publicationYear}
               type="number"
               onChange={handleChange("publicationYear")}
             />
-            <Field.ErrorText>{errors.publicationYear}</Field.ErrorText>
+            <Field.ErrorText className={styles.errorText}>
+              {errors.publicationYear}
+            </Field.ErrorText>
           </Field.Root>
 
           <Field.Root>
-            <Field.Label>Condition</Field.Label>
+            <Field.Label className={styles.fieldLabel}>Condition</Field.Label>
             <NativeSelect.Root>
               <NativeSelect.Field
+                className={styles.selectField}
                 value={values.condition}
                 onChange={handleChange("condition")}
               >
@@ -167,20 +189,24 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
           </Field.Root>
 
           <Field.Root invalid={!!errors.price}>
-            <Field.Label>Price</Field.Label>
+            <Field.Label className={styles.fieldLabel}>Price</Field.Label>
             <Input
+              className={styles.input}
               value={values.price}
               type="number"
               step="0.01"
               onChange={handleChange("price")}
             />
-            <Field.ErrorText>{errors.price}</Field.ErrorText>
+            <Field.ErrorText className={styles.errorText}>
+              {errors.price}
+            </Field.ErrorText>
           </Field.Root>
 
           <Field.Root>
-            <Field.Label>Category</Field.Label>
+            <Field.Label className={styles.fieldLabel}>Category</Field.Label>
             <NativeSelect.Root>
               <NativeSelect.Field
+                className={styles.selectField}
                 value={values.category}
                 onChange={handleChange("category")}
               >
@@ -195,21 +221,26 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
           </Field.Root>
 
           <Field.Root invalid={!!errors.stock}>
-            <Field.Label>Stock</Field.Label>
+            <Field.Label className={styles.fieldLabel}>Stock</Field.Label>
             <Input
+              className={styles.input}
               value={values.stock}
               type="number"
               onChange={handleChange("stock")}
             />
-            <Field.ErrorText>{errors.stock}</Field.ErrorText>
+            <Field.ErrorText className={styles.errorText}>
+              {errors.stock}
+            </Field.ErrorText>
           </Field.Root>
         </form>
       </Dialog.Body>
-      <Dialog.Footer>
+      <Dialog.Footer className={styles.footer}>
         <Dialog.ActionTrigger asChild>
-          <Button variant="outline">Cancel</Button>
+          <Button variant="outline" className={styles.cancelButton}>
+            Cancel
+          </Button>
         </Dialog.ActionTrigger>
-        <Button type="submit" form="comic-form">
+        <Button type="submit" form="comic-form" className={styles.submitButton}>
           Save
         </Button>
       </Dialog.Footer>
@@ -235,7 +266,7 @@ export default function ComicFormDialog({
       <Portal>
         <Dialog.Backdrop />
         <Dialog.Positioner>
-          <Dialog.Content>
+          <Dialog.Content className={styles.content}>
             {open && (
               <ComicFormBody
                 key={formKey}
