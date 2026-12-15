@@ -1,20 +1,26 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Provider } from "../ui/provider";
+import { describe, expect, it } from "vitest";
+import { AppProvider } from "../../context/AppProvider";
+import { mockCustomers } from "../../data/mockData";
 import Customers from "../../pages/Customers";
-import { mockCustomers } from "../../types";
+import { Provider } from "../ui/provider";
 
-function renderCustomersPage() {
-  return render(
+async function renderCustomersPage() {
+  render(
     <Provider>
-      <Customers />
+      <AppProvider>
+        <Customers />
+      </AppProvider>
     </Provider>,
   );
+
+  await screen.findByRole("table");
 }
 
 describe("Customers management", () => {
-  it("renders the initial list of customers", () => {
-    renderCustomersPage();
+  it("renders the initial list of customers", async () => {
+    await renderCustomersPage();
 
     expect(
       screen.getByRole("heading", { name: "Customers" }),
@@ -35,7 +41,7 @@ describe("Customers management", () => {
 
   it("filters customers by search query and membership status", async () => {
     const user = userEvent.setup();
-    renderCustomersPage();
+    await renderCustomersPage();
 
     const searchInput = screen.getByLabelText(
       "Search customers by name or email",
@@ -89,7 +95,7 @@ describe("Customers management", () => {
 
   it("blocks empty or invalid form submissions and adds a valid customer", async () => {
     const user = userEvent.setup();
-    renderCustomersPage();
+    await renderCustomersPage();
 
     await user.click(screen.getByRole("button", { name: "Add Customer" }));
     const dialog = await screen.findByRole("dialog");

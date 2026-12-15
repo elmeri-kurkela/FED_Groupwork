@@ -1,12 +1,16 @@
 import DashboardCard from "./DashBoardCard"
-import { mockCustomers } from "../../types"
+import { useAppContext } from "../../context/useAppContext"
 
-const CustomersCard = () => (
-  <DashboardCard
-    title="Customers"
-    value={mockCustomers.length}
-    description="Total customers"
-  />
-)
+const CustomersCard = () => {
+  const { customers } = useAppContext()
+
+  return (
+    <DashboardCard
+      title="Customers"
+      value={customers.length}
+      description="Total customers"
+    />
+  )
+}
 
 export default CustomersCard
