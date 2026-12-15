@@ -69,6 +69,12 @@ export interface Order {
   totalPrice: number;
 }
 
+export interface AppState {
+  comics: ComicBook[];
+  customers: Customer[];
+  orders: Order[];
+}
+
 // Mock data
 
 export const mockComics: ComicBook[] = [
