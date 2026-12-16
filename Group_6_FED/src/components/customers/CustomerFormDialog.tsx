@@ -97,10 +97,13 @@ function CustomerFormBody({
     value: CustomerFormValues[K],
   ) => {
     setValues((prev) => ({ ...prev, [field]: value }));
+
     if (field === "name" || field === "email" || field === "phone") {
       const errorField: keyof CustomerFormErrors = field;
+
       setErrors((prev) => {
         if (!prev[errorField]) return prev;
+
         const next = { ...prev };
         delete next[errorField];
         return next;
@@ -110,7 +113,9 @@ function CustomerFormBody({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
     const validationErrors = validateCustomerForm(values);
+
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
@@ -134,14 +139,11 @@ function CustomerFormBody({
           {isEditing ? "Edit Customer" : "Add Customer"}
         </Dialog.Title>
       </Dialog.Header>
+
       <Dialog.Body>
         <div className={styles.formFields}>
           {hasValidationErrors && (
-            <div
-              role="alert"
-              aria-live="polite"
-              className={styles.errorBanner}
-            >
+            <div role="alert" className={styles.errorBanner}>
               Please fix the highlighted fields before saving.
             </div>
           )}
@@ -151,9 +153,6 @@ function CustomerFormBody({
             <Input
               className={styles.input}
               placeholder="e.g. Aino Virtanen"
-              aria-label="Customer name"
-              aria-invalid={Boolean(errors.name)}
-              aria-required="true"
               value={values.name}
               onChange={(e) => handleFieldChange("name", e.target.value)}
             />
@@ -170,9 +169,6 @@ function CustomerFormBody({
               type="email"
               className={styles.input}
               placeholder="e.g. aino.virtanen@example.com"
-              aria-label="Customer email"
-              aria-invalid={Boolean(errors.email)}
-              aria-required="true"
               value={values.email}
               onChange={(e) => handleFieldChange("email", e.target.value)}
             />
@@ -189,9 +185,6 @@ function CustomerFormBody({
               type="tel"
               className={styles.input}
               placeholder="e.g. +358 40 123 4567"
-              aria-label="Customer phone"
-              aria-invalid={Boolean(errors.phone)}
-              aria-required="true"
               value={values.phone}
               onChange={(e) => handleFieldChange("phone", e.target.value)}
             />
@@ -209,7 +202,6 @@ function CustomerFormBody({
             <NativeSelect.Root className={styles.selectRoot}>
               <NativeSelect.Field
                 className={styles.selectField}
-                aria-label="Customer membership status"
                 value={values.membershipStatus}
                 onChange={(e) =>
                   handleFieldChange(
@@ -229,21 +221,18 @@ function CustomerFormBody({
           </Field.Root>
         </div>
       </Dialog.Body>
+
       <Dialog.Footer className={styles.footer}>
         <Button
           type="button"
           variant="outline"
           className={styles.cancelButton}
           onClick={onClose}
-          aria-label="Cancel customer form"
         >
           Cancel
         </Button>
-        <Button
-          type="submit"
-          className={styles.submitButton}
-          aria-label={isEditing ? "Save customer changes" : "Save new customer"}
-        >
+
+        <Button type="submit" className={styles.submitButton}>
           {isEditing ? "Save Changes" : "Add Customer"}
         </Button>
       </Dialog.Footer>
@@ -277,6 +266,7 @@ export default function CustomerFormDialog({
                   Delete Customer
                 </Dialog.Title>
               </Dialog.Header>
+
               <Dialog.Body>
                 <p className={styles.deleteMessage}>
                   Are you sure you want to delete{" "}
@@ -286,29 +276,26 @@ export default function CustomerFormDialog({
                   ? This action cannot be undone.
                 </p>
               </Dialog.Body>
+
               <Dialog.Footer className={styles.footer}>
                 <Button
                   type="button"
                   variant="outline"
                   className={styles.cancelButton}
                   onClick={onClose}
-                  aria-label="Cancel delete customer"
                 >
                   Cancel
                 </Button>
+
                 <Button
                   type="button"
                   className={styles.dangerButton}
                   onClick={() => customer && onConfirmDelete(customer)}
-                  aria-label={
-                    customer
-                      ? `Confirm delete ${customer.name}`
-                      : "Confirm delete customer"
-                  }
                 >
                   Delete
                 </Button>
               </Dialog.Footer>
+
               <Dialog.CloseTrigger asChild>
                 <CloseButton
                   size="sm"
@@ -354,11 +341,9 @@ export default function CustomerFormDialog({
                 onSave={onSave}
               />
             )}
+
             <Dialog.CloseTrigger asChild>
-              <CloseButton
-                size="sm"
-                aria-label="Close customer form dialog"
-              />
+              <CloseButton size="sm" aria-label="Close customer form dialog" />
             </Dialog.CloseTrigger>
           </Dialog.Content>
         </Dialog.Positioner>
