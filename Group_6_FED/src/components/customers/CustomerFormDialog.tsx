@@ -155,6 +155,8 @@ function CustomerFormBody({
               placeholder="e.g. Aino Virtanen"
               value={values.name}
               onChange={(e) => handleFieldChange("name", e.target.value)}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "name-error" : undefined}
             />
             {errors.name && (
               <Field.ErrorText className={styles.errorText}>
@@ -171,6 +173,8 @@ function CustomerFormBody({
               placeholder="e.g. aino.virtanen@example.com"
               value={values.email}
               onChange={(e) => handleFieldChange("email", e.target.value)}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "email-error" : undefined}
             />
             {errors.email && (
               <Field.ErrorText className={styles.errorText}>
@@ -187,6 +191,8 @@ function CustomerFormBody({
               placeholder="e.g. +358 40 123 4567"
               value={values.phone}
               onChange={(e) => handleFieldChange("phone", e.target.value)}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? "phone-error" : undefined}
             />
             {errors.phone && (
               <Field.ErrorText className={styles.errorText}>
