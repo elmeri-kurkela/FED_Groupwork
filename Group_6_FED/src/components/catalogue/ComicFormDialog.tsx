@@ -123,6 +123,7 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
             <Field.Label className={styles.fieldLabel}>Title</Field.Label>
             <Input
               className={styles.input}
+              type="text"
               value={values.title}
               onChange={handleChange("title")}
             />
@@ -135,6 +136,7 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
             <Field.Label className={styles.fieldLabel}>Author</Field.Label>
             <Input
               className={styles.input}
+              type="text"
               value={values.author}
               onChange={handleChange("author")}
             />
@@ -147,6 +149,7 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
             <Field.Label className={styles.fieldLabel}>Publisher</Field.Label>
             <Input
               className={styles.input}
+              type="text"
               value={values.publisher}
               onChange={handleChange("publisher")}
             />
