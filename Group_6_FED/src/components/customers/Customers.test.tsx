@@ -102,7 +102,7 @@ describe("Customers management", () => {
 
     // Empty submission should be blocked with validation messages
     await user.click(
-      within(dialog).getByRole("button", { name: "Save new customer" }),
+      within(dialog).getByRole("button", { name: "Add Customer" }),
     );
     expect(
       within(dialog).getByText(
@@ -117,18 +117,16 @@ describe("Customers management", () => {
     expect(screen.getByText("Showing 5 of 5 customers")).toBeInTheDocument();
 
     // Invalid format submission should also be blocked
-    const nameInput = within(dialog).getByLabelText("Customer name");
-    const emailInput = within(dialog).getByLabelText("Customer email");
-    const phoneInput = within(dialog).getByLabelText("Customer phone");
-    const membershipSelect = within(dialog).getByLabelText(
-      "Customer membership status",
-    );
+    const nameInput = within(dialog).getByLabelText("Name");
+    const emailInput = within(dialog).getByLabelText("Email");
+    const phoneInput = within(dialog).getByLabelText("Phone");
+    const membershipSelect = within(dialog).getByLabelText("Membership Status");
 
     await user.type(nameInput, "K");
     await user.type(emailInput, "not-an-email");
     await user.type(phoneInput, "123");
     await user.click(
-      within(dialog).getByRole("button", { name: "Save new customer" }),
+      within(dialog).getByRole("button", { name: "Add Customer" }),
     );
 
     expect(
@@ -153,14 +151,14 @@ describe("Customers management", () => {
     await user.selectOptions(membershipSelect, "Expired");
 
     await user.click(
-      within(dialog).getByRole("button", { name: "Save new customer" }),
+      within(dialog).getByRole("button", { name: "Add Customer" }),
     );
 
     const closedDialog = screen.queryByRole("dialog");
     if (closedDialog) {
       expect(closedDialog).toHaveAttribute("data-state", "closed");
     }
-    expect(screen.queryByLabelText("Customer name")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Name")).not.toBeInTheDocument();
     expect(screen.getByText("Showing 6 of 6 customers")).toBeInTheDocument();
     expect(screen.getByText("Kalle Koskinen")).toBeInTheDocument();
     expect(screen.getByText("kalle.koskinen@example.com")).toBeInTheDocument();
