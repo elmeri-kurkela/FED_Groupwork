@@ -49,13 +49,16 @@ export default function ComicsTable({ comics, onSelect }: ComicsTableProps) {
         </Table.Header>
         <Table.Body>
           {comics.map((c) => (
-            <Table.Row
-              key={c.id}
-              className={styles.row}
-              onClick={() => onSelect(c)}
-            >
+            <Table.Row key={c.id} className={styles.row}>
               <Table.Cell className={`${styles.cell} ${styles.titleCell}`}>
-                {c.title}
+                <button
+                  type="button"
+                  className={styles.selectButton}
+                  onClick={() => onSelect(c)}
+                  aria-label={`View details for ${c.title}`}
+                >
+                  {c.title}
+                </button>
               </Table.Cell>
               <Table.Cell className={styles.cell}>{c.author}</Table.Cell>
               <Table.Cell className={styles.cell}>{c.category}</Table.Cell>

@@ -122,12 +122,19 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
           <Field.Root required invalid={!!errors.title}>
             <Field.Label className={styles.fieldLabel}>Title</Field.Label>
             <Input
+              id="comic-title"
               className={styles.input}
               type="text"
               value={values.title}
               onChange={handleChange("title")}
+              aria-invalid={!!errors.title}
+              aria-describedby={errors.title ? "comic-title-error" : undefined}
             />
-            <Field.ErrorText className={styles.errorText}>
+            <Field.ErrorText
+              id="comic-title-error"
+              className={styles.errorText}
+              role="alert"
+            >
               {errors.title}
             </Field.ErrorText>
           </Field.Root>
@@ -135,12 +142,19 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
           <Field.Root required invalid={!!errors.author}>
             <Field.Label className={styles.fieldLabel}>Author</Field.Label>
             <Input
+              id="comic-author"
               className={styles.input}
               type="text"
               value={values.author}
               onChange={handleChange("author")}
+              aria-invalid={!!errors.title}
+              aria-describedby={errors.title ? "comic-author-error" : undefined}
             />
-            <Field.ErrorText className={styles.errorText}>
+            <Field.ErrorText
+              id="comic-author-error"
+              className={styles.errorText}
+              role="alert"
+            >
               {errors.author}
             </Field.ErrorText>
           </Field.Root>
@@ -148,12 +162,21 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
           <Field.Root required invalid={!!errors.publisher}>
             <Field.Label className={styles.fieldLabel}>Publisher</Field.Label>
             <Input
+              id="comic-publisher"
               className={styles.input}
               type="text"
               value={values.publisher}
               onChange={handleChange("publisher")}
+              aria-invalid={!!errors.title}
+              aria-describedby={
+                errors.title ? "comic-publisher-error" : undefined
+              }
             />
-            <Field.ErrorText className={styles.errorText}>
+            <Field.ErrorText
+              id="comic-publisher-error"
+              className={styles.errorText}
+              role="alert"
+            >
               {errors.publisher}
             </Field.ErrorText>
           </Field.Root>
@@ -163,12 +186,19 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
               Publication year
             </Field.Label>
             <Input
+              id="comic-year"
               className={styles.input}
               value={values.publicationYear}
               type="number"
               onChange={handleChange("publicationYear")}
+              aria-invalid={!!errors.title}
+              aria-describedby={errors.title ? "comic-year-error" : undefined}
             />
-            <Field.ErrorText className={styles.errorText}>
+            <Field.ErrorText
+              id="comic-year-error"
+              className={styles.errorText}
+              role="alert"
+            >
               {errors.publicationYear}
             </Field.ErrorText>
           </Field.Root>
@@ -177,6 +207,7 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
             <Field.Label className={styles.fieldLabel}>Condition</Field.Label>
             <NativeSelect.Root>
               <NativeSelect.Field
+                id="comic-condition"
                 className={styles.selectField}
                 value={values.condition}
                 onChange={handleChange("condition")}
@@ -194,13 +225,20 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
           <Field.Root required invalid={!!errors.price}>
             <Field.Label className={styles.fieldLabel}>Price</Field.Label>
             <Input
+              id="comic-price"
               className={styles.input}
               value={values.price}
               type="number"
               step="0.01"
               onChange={handleChange("price")}
+              aria-invalid={!!errors.title}
+              aria-describedby={errors.title ? "comic-price-error" : undefined}
             />
-            <Field.ErrorText className={styles.errorText}>
+            <Field.ErrorText
+              id="comic-price-error"
+              className={styles.errorText}
+              role="alert"
+            >
               {errors.price}
             </Field.ErrorText>
           </Field.Root>
@@ -209,6 +247,7 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
             <Field.Label className={styles.fieldLabel}>Category</Field.Label>
             <NativeSelect.Root>
               <NativeSelect.Field
+                id="comic-category"
                 className={styles.selectField}
                 value={values.category}
                 onChange={handleChange("category")}
@@ -226,12 +265,19 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
           <Field.Root required invalid={!!errors.stock}>
             <Field.Label className={styles.fieldLabel}>Stock</Field.Label>
             <Input
+              id="comic-stock"
               className={styles.input}
               value={values.stock}
               type="number"
               onChange={handleChange("stock")}
+              aria-invalid={!!errors.title}
+              aria-describedby={errors.title ? "comic-stock-error" : undefined}
             />
-            <Field.ErrorText className={styles.errorText}>
+            <Field.ErrorText
+              id="comic-stock-error"
+              className={styles.errorText}
+              role="alert"
+            >
               {errors.stock}
             </Field.ErrorText>
           </Field.Root>
@@ -279,7 +325,7 @@ export default function ComicFormDialog({
               />
             )}
             <Dialog.CloseTrigger asChild>
-              <CloseButton size="sm" />
+              <CloseButton size="sm" aria-label="Close comic form" />
             </Dialog.CloseTrigger>
           </Dialog.Content>
         </Dialog.Positioner>

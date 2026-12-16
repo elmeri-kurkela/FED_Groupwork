@@ -53,7 +53,7 @@ export default function DeleteComicDialog({
               </Button>
             </Dialog.Footer>
             <Dialog.CloseTrigger asChild>
-              <CloseButton size="sm" />
+              <CloseButton size="sm" aria-label="Close delete confirmation" />
             </Dialog.CloseTrigger>
           </Dialog.Content>
         </Dialog.Positioner>

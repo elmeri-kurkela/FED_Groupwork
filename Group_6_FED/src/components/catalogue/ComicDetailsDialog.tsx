@@ -76,7 +76,7 @@ export default function ComicDetailsDialog({
               </Dialog.Footer>
             )}
             <Dialog.CloseTrigger asChild>
-              <CloseButton size="sm" />
+              <CloseButton size="sm" aria-label="Close comic details" />
             </Dialog.CloseTrigger>
           </Dialog.Content>
         </Dialog.Positioner>
