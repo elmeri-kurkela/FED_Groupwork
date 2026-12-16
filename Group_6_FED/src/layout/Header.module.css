@@ -22,7 +22,9 @@
 }
 
 .nav a:hover,
-.nav a:focus-visible { color: var(--accent); }
+.nav a:focus-visible {
+  color: var(--accent);
+}
 
 @media (max-width: 720px) {
   .nav {
@@ -32,5 +34,20 @@
     overflow-x: auto;
   }
 
-  .nav a { white-space: nowrap; }
+  .nav a {
+    white-space: nowrap;
+  }
+}
+.skipLink {
+  position: absolute;
+  top: -100px;
+  left: 10px;
+  z-index: 1000;
+  padding: 10px;
+  background: white;
+  color: black;
+}
+
+.skipLink:focus {
+  top: 10px;
 }

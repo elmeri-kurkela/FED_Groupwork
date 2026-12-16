@@ -54,3 +54,9 @@
     grid-template-columns: 1fr;
   }
 }
+.searchInput:focus-visible,
+.selectField:focus-visible,
+.clearButton:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

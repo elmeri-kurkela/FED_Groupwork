@@ -120,13 +120,19 @@ function CreateOrderForm({
       <Dialog.Body>
         <div className={styles.formFields}>
           <Field.Root invalid={Boolean(errors.customer)} required>
-            <Field.Label className={styles.fieldLabel}>Customer</Field.Label>
+            <Field.Label htmlFor="order-customer" className={styles.fieldLabel}>
+              Customer
+            </Field.Label>
             <NativeSelect.Root className={styles.selectRoot}>
               <NativeSelect.Field
+                id="order-customer"
                 className={styles.selectField}
                 aria-label="Select customer"
                 aria-invalid={Boolean(errors.customer)}
                 aria-required="true"
+                aria-describedby={
+                  errors.customer ? "customer-error" : undefined
+                }
                 value={customerId}
                 onChange={(e) => {
                   setCustomerId(e.target.value);
@@ -143,13 +149,16 @@ function CreateOrderForm({
               <NativeSelect.Indicator />
             </NativeSelect.Root>
             {errors.customer && (
-              <Field.ErrorText className={styles.errorText}>
+              <Field.ErrorText id="customer-error" className={styles.errorText}>
                 {errors.customer}
               </Field.ErrorText>
             )}
           </Field.Root>
 
-          <fieldset className={styles.itemsFieldset}>
+          <fieldset
+            className={styles.itemsFieldset}
+            aria-describedby={errors.items ? "items-error" : undefined}
+          >
             <legend className={styles.fieldLabel}>Comic Books</legend>
 
             {lines.map((line, index) => {
@@ -228,7 +237,7 @@ function CreateOrderForm({
           </fieldset>
 
           {errors.items && (
-            <div role="alert" aria-live="polite" className={styles.errorBanner}>
+            <div id="items-error" role="alert" className={styles.errorBanner}>
               <ul className={styles.errorList}>
                 {errors.items.map((message) => (
                   <li key={message}>{message}</li>
