@@ -119,7 +119,7 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
           className={styles.formFields}
           onSubmit={handleSubmit}
         >
-          <Field.Root invalid={!!errors.title}>
+          <Field.Root required invalid={!!errors.title}>
             <Field.Label className={styles.fieldLabel}>Title</Field.Label>
             <Input
               className={styles.input}
@@ -131,7 +131,7 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
             </Field.ErrorText>
           </Field.Root>
 
-          <Field.Root invalid={!!errors.author}>
+          <Field.Root required invalid={!!errors.author}>
             <Field.Label className={styles.fieldLabel}>Author</Field.Label>
             <Input
               className={styles.input}
@@ -143,7 +143,7 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
             </Field.ErrorText>
           </Field.Root>
 
-          <Field.Root invalid={!!errors.publisher}>
+          <Field.Root required invalid={!!errors.publisher}>
             <Field.Label className={styles.fieldLabel}>Publisher</Field.Label>
             <Input
               className={styles.input}
@@ -155,7 +155,7 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
             </Field.ErrorText>
           </Field.Root>
 
-          <Field.Root invalid={!!errors.publicationYear}>
+          <Field.Root required invalid={!!errors.publicationYear}>
             <Field.Label className={styles.fieldLabel}>
               Publication year
             </Field.Label>
@@ -188,7 +188,7 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
             </NativeSelect.Root>
           </Field.Root>
 
-          <Field.Root invalid={!!errors.price}>
+          <Field.Root required invalid={!!errors.price}>
             <Field.Label className={styles.fieldLabel}>Price</Field.Label>
             <Input
               className={styles.input}
@@ -220,7 +220,7 @@ function ComicFormBody({ comic, onClose, onSave }: ComicFormBodyProps) {
             </NativeSelect.Root>
           </Field.Root>
 
-          <Field.Root invalid={!!errors.stock}>
+          <Field.Root required invalid={!!errors.stock}>
             <Field.Label className={styles.fieldLabel}>Stock</Field.Label>
             <Input
               className={styles.input}
