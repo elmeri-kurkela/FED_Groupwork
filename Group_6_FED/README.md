@@ -7,7 +7,10 @@ A front-end management web application for a second-hand comic book store, built
 - **Dashboard (`/`)**: Store overview with summary cards for total customers, total orders, and available comic book inventory.
 - **Catalogue (`/catalogue`)**: Browse the comic book inventory, search by title or author, filter by category and condition, and open a details dialog for publisher, publication year, condition, price, and category.
 - **Customers (`/customers`)**: Manage the customer directory with name/email search, membership status filtering (`Active`, `Expired`, `None`), a details dialog displaying full profile info and order history, and validated Add, Edit, and Delete dialogs.
-- **Orders (`/orders`)**: Route and shared order data models (`src/types/index.ts`) set up for tracking customer orders and line items.
+- **Orders (`/orders`)**: List orders with customer name/order ID search and status filtering, and open a details dialog with line items and total.
+  - **Create orders** for an existing customer with one or more comics. The total is calculated automatically, and quantities are checked against available stock.
+  - **Update status** along a fixed path: `New` → `Processing` → `Completed`. `New` and `Processing` orders can also be `Cancelled`; `Completed` and `Cancelled` are final.
+  - **Inventory sync**: creating an order deducts its comics from stock, and cancelling it returns them.
 
 ## Tech Stack
 
