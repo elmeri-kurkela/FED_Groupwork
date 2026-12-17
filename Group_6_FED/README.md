@@ -12,6 +12,16 @@ A front-end management web application for a second-hand comic book store, built
   - **Update status** along a fixed path: `New` → `Processing` → `Completed`. `New` and `Processing` orders can also be `Cancelled`; `Completed` and `Cancelled` are final.
   - **Inventory sync**: creating an order deducts its comics from stock, and cancelling it returns them.
 
+## Data and State
+
+The app has no backend. It starts from the mock data in `src/data/mockData.ts`, and all pages share comics, customers, and orders through a React context (`src/context/`).
+
+- **Comics and orders** are saved to the browser's `localStorage` and survive a page reload.
+- **Customers** are kept in memory only, so changes to them are lost on reload.
+- To reset to the mock data, remove the `group6-order-comics` and `group6-orders` keys from `localStorage` and reload the page.
+
+A short loading state is simulated on startup, and an error boundary shows a retry screen if rendering fails.
+
 ## Tech Stack
 
 - React 19 + TypeScript
