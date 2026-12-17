@@ -12,6 +12,13 @@ A front-end management web application for a second-hand comic book store, built
   - **Update status** along a fixed path: `New` → `Processing` → `Completed`. `New` and `Processing` orders can also be `Cancelled`; `Completed` and `Cancelled` are final.
   - **Inventory sync**: creating an order deducts its comics from stock, and cancelling it returns them.
 
+## Accessibility
+
+- A "Skip to main content" link and current-page indication in the main navigation
+- Labelled fields in the add, edit, and order forms, with required fields marked
+- Keyboard-accessible buttons for opening catalogue, customer, and order details
+- Loading status and order total changes announced to screen readers
+
 ## Data and State
 
 The app has no backend. It starts from the mock data in `src/data/mockData.ts`, and all pages share comics, customers, and orders through a React context (`src/context/`).
