@@ -35,7 +35,8 @@ A short loading state is simulated on startup, and an error boundary shows a ret
 - Vite
 - Chakra UI v3 (`@chakra-ui/react`) + `react-icons`
 - React Router (`react-router` / `react-router-dom`)
-- Tailwind CSS v4
+- Tailwind CSS v4 and CSS Modules
+- Vitest + React Testing Library
 
 ## Getting Started
 
@@ -54,8 +55,17 @@ A short loading state is simulated on startup, and an error boundary shows a ret
    npm run build
    ```
 
-4. Optional checks:
+4. Preview the production build locally:
    ```bash
-   npm run lint
    npm run preview
    ```
+
+## Testing and Linting
+
+```bash
+npm run test        # run all tests once
+npm run test:watch  # re-run tests on changes
+npm run lint        # run ESLint
+```
+
+Tests sit next to the code they cover (`*.test.ts` / `*.test.tsx`). They cover the customers page, order calculation, stock and status rules, and the custom hooks.
